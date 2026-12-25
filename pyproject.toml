@@ -118,7 +118,6 @@ ignore_missing_imports = true
 testpaths = ["tests"]
 addopts = "-q"
 
-
 [project.urls]
 Homepage = "https://github.com/RoboJunior/Korva"
 Repository = "https://github.com/RoboJunior/Korva"
