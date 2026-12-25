@@ -13,6 +13,38 @@
 
 ---
 
+## See KORVA in Action
+
+### 1. Surgical Agent Context & Deterministic Guardrails (`~88% Fewer Tokens`)
+Instead of letting AI agents burn context windows on blind `grep`, `glob`, and full-file reads, `korva context --files` returns only the relevant policies, past pitfalls, decisions, and code symbols in one shot, while `korva check --staged` enforces AST boundaries and tested Python policy scripts deterministically.
+
+<p align="center">
+  <img alt="KORVA CLI Context Pack and Token Savings" src="https://raw.githubusercontent.com/RoboJunior/Korva/main/assets/media/korva-cli-workflow.png" width="820" />
+</p>
+
+### 2. Offline Interactive Architecture Studio (`korva visualize graph`)
+Generate a standalone offline HTML architecture studio mapping `API`, `SERVICE`, `CORE`, `FLOW`, `MEMORY`, and `GOVERNANCE` swimlanes with zero background servers or open ports.
+
+<p align="center">
+  <img alt="KORVA Architecture Studio L1 Swimlanes" src="https://raw.githubusercontent.com/RoboJunior/Korva/main/assets/media/korva-studio-architecture.png" width="820" />
+</p>
+
+### 3. Instant Multi-Hop Blast Radius Before Refactoring
+Spot every impacted endpoint, module, business flow, test, and policy before your agent touches a shared core hub.
+
+<p align="center">
+  <img alt="KORVA Multi-Hop Blast Radius Analysis" src="https://raw.githubusercontent.com/RoboJunior/Korva/main/assets/media/korva-blast-radius.png" width="820" />
+</p>
+
+### 4. Evolving Causal Engineering Memory (`Pitfall → Decision → Policy → Code`)
+Git records *what* lines changed; KORVA records *why*. Link pitfalls, architectural decisions, rejected alternatives, preferences, and enforcing Python policy scripts directly to code so future agent sessions learn from past lessons.
+
+<p align="center">
+  <img alt="KORVA Causal Memory Graph and Inspector" src="https://raw.githubusercontent.com/RoboJunior/Korva/main/assets/media/korva-causal-memory.png" width="820" />
+</p>
+
+---
+
 ## Why KORVA?
 
 When a team uses AI coding agents across a real codebase, three problems hit immediately:

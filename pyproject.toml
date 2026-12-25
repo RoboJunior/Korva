@@ -83,6 +83,7 @@ include = [
 exclude = [
     "/.korva",
     "/.venv",
+    "/assets/media",
     "/.mypy_cache",
     "/.pytest_cache",
     "/.ruff_cache",
