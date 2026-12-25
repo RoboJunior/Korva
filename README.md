@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/kova-lockup-horizontal-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/kova-lockup-horizontal.svg" />
-    <img alt="KOVA Engineering Intelligence for AI Coding Agents" src="assets/brand/kova-lockup-horizontal.svg" width="240" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RoboJunior/Kova/main/assets/brand/kova-lockup-horizontal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RoboJunior/Kova/main/assets/brand/kova-lockup-horizontal.svg" />
+    <img alt="KOVA Engineering Intelligence for AI Coding Agents" src="https://raw.githubusercontent.com/RoboJunior/Kova/main/assets/brand/kova-lockup-horizontal.svg" width="240" />
   </picture>
 </p>
 
@@ -208,7 +208,7 @@ Features **C4 zoom levels (`L1` / `L2` / `L3`)**, dedicated **`FLOW` / `MEMORY` 
 - **Does KOVA replace Git or GitHub?**
   No. Git/GitHub remains your source of truth for version control, branches, and PR reviews. KOVA adds the queryable AST graph, causal memory, and deterministic guardrails on top of Git.
 
-For deep walkthroughs custom policy scripts, CI/CD SARIF integration, reusable skills, and visualizer metrics see the **[Developer Guide](docs/DEVELOPER_GUIDE.md)** and **[Brand Identity Guidelines](assets/brand/BRAND_GUIDE.md)**.
+For deep walkthroughs including custom policy scripts, CI/CD SARIF integration, reusable skills, and visualizer metrics, see the **[Developer Guide](https://github.com/RoboJunior/Kova/blob/main/docs/DEVELOPER_GUIDE.md)**.
 
 ---
 
