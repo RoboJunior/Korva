@@ -117,3 +117,10 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+
+[project.urls]
+Homepage = "https://github.com/RoboJunior/Kova"
+Repository = "https://github.com/RoboJunior/Kova"
+Documentation = "https://github.com/RoboJunior/Kova/blob/main/docs/DEVELOPER_GUIDE.md"
+Issues = "https://github.com/RoboJunior/kova/issues"
