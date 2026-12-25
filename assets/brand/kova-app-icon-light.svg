@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="KOVA light monochrome application icon">
+  <title>KOVA Icon (Light)</title>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g transform="translate(8 8) scale(0.75)" fill="#0B0D11">
+    <path d="M8 8H21V56H8V8Z"/>
+    <path d="M25 21L38 8H56L25 39V21Z"/>
+    <path d="M26 44L35 35L56 56H38L26 44Z"/>
+  </g>
+</svg>
