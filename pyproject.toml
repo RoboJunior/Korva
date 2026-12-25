@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "kova"
+name = "korva"
 dynamic = ["version"]
-description = "KOVA: Open-source engineering intelligence platform, local knowledge graph, and deterministic governance CLI for AI coding agents."
+description = "KORVA: Open-source engineering intelligence platform, local knowledge graph, and deterministic governance CLI for AI coding agents."
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -62,13 +62,13 @@ dev = [
 ]
 
 [project.scripts]
-kova = "kova.cli.app:app"
+korva = "korva.cli.app:app"
 
 [tool.hatch.version]
-path = "src/kova/__init__.py"
+path = "src/korva/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/kova"]
+packages = ["src/korva"]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -81,7 +81,7 @@ include = [
     "/pyproject.toml",
 ]
 exclude = [
-    "/.kova",
+    "/.korva",
     "/.venv",
     "/.mypy_cache",
     "/.pytest_cache",
@@ -120,7 +120,7 @@ addopts = "-q"
 
 
 [project.urls]
-Homepage = "https://github.com/RoboJunior/Kova"
-Repository = "https://github.com/RoboJunior/Kova"
-Documentation = "https://github.com/RoboJunior/Kova/blob/main/docs/DEVELOPER_GUIDE.md"
-Issues = "https://github.com/RoboJunior/kova/issues"
+Homepage = "https://github.com/RoboJunior/Korva"
+Repository = "https://github.com/RoboJunior/Korva"
+Documentation = "https://github.com/RoboJunior/Korva/blob/main/docs/DEVELOPER_GUIDE.md"
+Issues = "https://github.com/RoboJunior/korva/issues"

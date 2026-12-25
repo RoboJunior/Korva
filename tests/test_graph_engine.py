@@ -4,22 +4,22 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from kova.core.models import (
+from korva.core.models import (
     EnrichmentInput,
     FlowInput,
     FlowStepInput,
     SemanticLinkInput,
 )
-from kova.core.paths import FactoryPaths
-from kova.graph.ast_indexer import refresh_code_graph
-from kova.graph.doc_indexer import refresh_doc_graph
-from kova.graph.enrichment import (
+from korva.core.paths import FactoryPaths
+from korva.graph.ast_indexer import refresh_code_graph
+from korva.graph.doc_indexer import refresh_doc_graph
+from korva.graph.enrichment import (
     apply_business_flow,
     apply_node_enrichment,
     apply_semantic_link,
     hydrate_enrichments_from_memory,
 )
-from kova.graph.query import (
+from korva.graph.query import (
     analyze_impact,
     build_context_pack,
     build_repo_map,
@@ -27,7 +27,7 @@ from kova.graph.query import (
     search_graph,
     slice_node_code,
 )
-from kova.graph.store import GraphStore
+from korva.graph.store import GraphStore
 
 
 def _create_sample_repo(root: Path) -> FactoryPaths:

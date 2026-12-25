@@ -7,7 +7,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
+from korva.cli.app import app
 
 runner = CliRunner()
 
@@ -53,10 +53,10 @@ def test_interactive_init_asks_user_for_coding_agent(tmp_path: Path) -> None:
     assert res.exit_code == 0, res.stdout
     assert "Which coding agent(s) are you using?" in res.stdout
     assert (tmp_path / "AGENTS.md").exists()
-    assert (tmp_path / ".agents" / "rules" / "kova.md").exists()
+    assert (tmp_path / ".agents" / "rules" / "korva.md").exists()
     assert (tmp_path / "CLAUDE.md").exists()
-    assert (tmp_path / ".kova" / "ONBOARD.md").exists()
-    assert (tmp_path / ".kova" / "GRAPH_GUIDE.md").exists()
+    assert (tmp_path / ".korva" / "ONBOARD.md").exists()
+    assert (tmp_path / ".korva" / "GRAPH_GUIDE.md").exists()
     assert "ONBOARDING REQUIRED" in (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
 
 
@@ -71,7 +71,7 @@ def test_greenfield_detection_in_empty_repo(tmp_path: Path) -> None:
     assert data["status"] == "PENDING_ONBOARDING"
     assert set(data["agents"]) == {"universal", "antigravity"}
 
-    onboard_text = (tmp_path / ".kova" / "ONBOARD.md").read_text(encoding="utf-8")
+    onboard_text = (tmp_path / ".korva" / "ONBOARD.md").read_text(encoding="utf-8")
     assert "NO SOURCE DOCS PROVIDED" in onboard_text
     assert "Consultative Onboarding Conversation" in onboard_text
     assert "Proactive Principal-Engineer Recommendations" in onboard_text
@@ -115,12 +115,12 @@ def test_org_locked_policy_enforcement_and_full_approval_flow(tmp_path: Path) ->
     assert init_data["org"]["locked_policy_ids"] == ["no-hardcoded-secrets"]
     assert (repo_dir / "AGENTS.md").exists()
     assert (repo_dir / "CLAUDE.md").exists()
-    assert (repo_dir / ".agents" / "rules" / "kova.md").exists()
-    assert (repo_dir / ".cursor" / "rules" / "kova.mdc").exists()
+    assert (repo_dir / ".agents" / "rules" / "korva.md").exists()
+    assert (repo_dir / ".cursor" / "rules" / "korva.mdc").exists()
     assert (repo_dir / ".github" / "copilot-instructions.md").exists()
 
     # 2. Tamper with staging by removing the locked org rule -> validation MUST fail!
-    staged_policies = repo_dir / ".kova" / ".local" / "staging" / "policies.yaml"
+    staged_policies = repo_dir / ".korva" / ".local" / "staging" / "policies.yaml"
     original_policies = staged_policies.read_text(encoding="utf-8")
     staged_policies.write_text("rules: []\n", encoding="utf-8")
 
@@ -157,14 +157,14 @@ def test_org_locked_policy_enforcement_and_full_approval_flow(tmp_path: Path) ->
     assert app_data["policies_indexed"] == 1
 
     # Verify ONBOARD.md deleted and AGENTS.md switched to ACTIVE rules
-    assert not (repo_dir / ".kova" / "ONBOARD.md").exists()
+    assert not (repo_dir / ".korva" / "ONBOARD.md").exists()
     active_agents_md = (repo_dir / "AGENTS.md").read_text(encoding="utf-8")
     assert "Active Workspace Rules" in active_agents_md
     assert "no-hardcoded-secrets" in active_agents_md
     assert "ONBOARDING REQUIRED" not in active_agents_md
 
     # Verify hooks generated and status reports ACTIVE
-    assert (repo_dir / ".kova" / "hooks" / "post-commit").exists()
+    assert (repo_dir / ".korva" / "hooks" / "post-commit").exists()
     status_res = runner.invoke(app, ["status", "--repo", str(repo_dir), "--json"])
     assert status_res.exit_code == 0
     assert json.loads(status_res.stdout)["status"] == "ACTIVE"
@@ -184,6 +184,6 @@ def test_local_only_agent_adapter_uses_git_exclude(tmp_path: Path) -> None:
         ["agents", "add", "cursor", "--local", "--repo", str(tmp_path), "--json"],
     )
     assert add_res.exit_code == 0, add_res.stdout
-    assert (tmp_path / ".cursor" / "rules" / "kova.mdc").exists()
+    assert (tmp_path / ".cursor" / "rules" / "korva.mdc").exists()
     exclude = (tmp_path / ".git" / "info" / "exclude").read_text(encoding="utf-8")
-    assert ".cursor/rules/kova.mdc" in exclude
+    assert ".cursor/rules/korva.mdc" in exclude

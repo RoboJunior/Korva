@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="KORVA application icon">
+  <title>KORVA Icon</title>
+  <rect width="64" height="64" rx="14" fill="#0B0D11"/>
+  <g transform="translate(8 8) scale(0.75)" fill="#F7F8FA">
+    <path d="M8 8H21V56H8V8Z"/>
+    <path d="M25 21L38 8H56L25 39V21Z"/>
+    <path d="M26 44L35 35L56 56H38L26 44Z"/>
+  </g>
+</svg>

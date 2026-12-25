@@ -7,10 +7,10 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
-from kova.core.paths import FactoryPaths
-from kova.graph.store import GraphStore
-from kova.visualizer.builder import build_visualizer_payload
+from korva.cli.app import app
+from korva.core.paths import FactoryPaths
+from korva.graph.store import GraphStore
+from korva.visualizer.builder import build_visualizer_payload
 
 runner = CliRunner()
 
@@ -116,7 +116,7 @@ def test_causal_memory_graph_auto_links_grows_and_survives_reset(
     )
     assert res1.exit_code == 0, res1.stdout
 
-    # 3. Explicitly link decision -> ENFORCED_BY -> policy script via `kova memory link`
+    # 3. Link decision -> ENFORCED_BY -> policy script via `korva memory link`
     link_res = runner.invoke(
         app,
         [
@@ -231,7 +231,7 @@ def test_causal_memory_graph_auto_links_grows_and_survives_reset(
             "GOVERNS",
         ) in l1_pairs
 
-    # 7. Verify `kova context` surfaces all 4 memory kinds with inline causal_links
+    # 7. Verify `korva context` surfaces all 4 memory kinds with inline causal_links
     ctx_res = runner.invoke(
         app,
         [

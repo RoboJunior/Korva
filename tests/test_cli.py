@@ -1,4 +1,4 @@
-"""End-to-end CLI tests for `kova graph` and `kova context` commands."""
+"""End-to-end CLI tests for `korva graph` and `korva context` commands."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
+from korva.cli.app import app
 
 runner = CliRunner()
 
@@ -179,4 +179,4 @@ def main() -> int:
 
     res = runner.invoke(app, ["version"])
     assert res.exit_code == 0
-    assert "kova" in res.stdout
+    assert "korva" in res.stdout

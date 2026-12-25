@@ -1,38 +1,38 @@
-# KOVA Developer Guide
+# KORVA Developer Guide
 
-This guide explains how to adopt **`kova` (`kova`)** in your own repository, how its files fit into Git, how to explore and visualize your codebase, how to enforce Policy-as-Python guardrails, and how to integrate `kova` into CI/CD.
+This guide explains how to adopt **`korva` (`korva`)** in your own repository, how its files fit into Git, how to explore and visualize your codebase, how to enforce Policy-as-Python guardrails, and how to integrate `korva` into CI/CD.
 
 ---
 
 ## 1. Installation
 
-KOVA requires **Python 3.11+**.
+KORVA requires **Python 3.11+**.
 
 ```bash
 # Recommended: install globally as a self-contained CLI tool via uv
-uv tool install "kova[docs]"
+uv tool install "korva[docs]"
 
 # Or install with pip
-pip install "kova[docs]"
+pip install "korva[docs]"
 
 # Confirm installation
-kova version
+korva version
 ```
 
-> **Tip (Local Contributors):** If you are modifying `kova` itself, install it in editable mode so every edit takes effect globally without reinstalling:
+> **Tip (Local Contributors):** If you are modifying `korva` itself, install it in editable mode so every edit takes effect globally without reinstalling:
 > ```bash
 > uv tool install --editable --force ".[docs]"
 > ```
 
 ---
 
-## 2. How KOVA Organizes Files in Your Repo
+## 2. How KORVA Organizes Files in Your Repo
 
-When you run `kova init` inside your project, KOVA creates a clean separation between **team-shared files (committed to Git)** and **machine-local caches (gitignored)**:
+When you run `korva init` inside your project, KORVA creates a clean separation between **team-shared files (committed to Git)** and **machine-local caches (gitignored)**:
 
 ```text
 your-repo/
-├── .kova/
+├── .korva/
 │   ├── config.yaml               # Committed: team agents, org baseline, settings
 │   ├── GRAPH_GUIDE.md            # Committed: on-demand agent navigation playbook
 │   ├── architecture.yaml         # Committed: layer boundaries & AST import rules
@@ -47,8 +47,8 @@ your-repo/
 │       └── sessions/             # Local session change digests
 ├── AGENTS.md                     # Generated lean index (if universal/Codex selected)
 ├── CLAUDE.md                     # Generated thin pointer (if Claude Code selected)
-├── .agents/rules/kova.md         # Generated thin pointer (if Antigravity selected)
-├── .cursor/rules/kova.mdc        # Generated thin pointer (if Cursor selected)
+├── .agents/rules/korva.md         # Generated thin pointer (if Antigravity selected)
+├── .cursor/rules/korva.mdc        # Generated thin pointer (if Cursor selected)
 └── .github/copilot-instructions.md  # Generated thin pointer (if Copilot selected)
 ```
 
@@ -62,10 +62,10 @@ your-repo/
 cd /path/to/your-project
 
 # Interactive mode: prompts for coding agents and optional --org standards repo
-kova init
+korva init
 
 # Non-interactive mode: specify agents and documentation directory up front
-kova init \
+korva init \
   --agents antigravity,claude-code,cursor \
   --docs ./docs \
   --org git@github.com:your-org/factory-standards.git
@@ -73,29 +73,29 @@ kova init \
 
 What happens under the hood:
 1. Detects your tech stack (Python / TypeScript / JavaScript, frameworks, test runners).
-2. Runs the 2-pass Tree-sitter AST indexer and symbol resolver into `.kova/.local/graph.db`.
+2. Runs the 2-pass Tree-sitter AST indexer and symbol resolver into `.korva/.local/graph.db`.
 3. Ingests documentation files (`.md`, `.txt`, `.rst`, plus `.pdf`/`.docx` when `[docs]` is installed).
 4. Generates your selected coding-agent rule files in `PENDING_ONBOARDING` mode.
 
 ### Step 2: Complete Guided Onboarding With Your Coding Agent
 
 Open your coding agent and chat naturally (for example: *"Onboard this project"*). Your agent will:
-1. Read `kova graph brief --json` and inspect top architectural hubs.
-2. Enrich key modules/classes via `kova graph enrich-batch`.
-3. Draft architectural import boundaries and governance policies into `.kova/.local/staging/`.
-4. Run `kova validate --staging` and present `kova review --summary` in chat.
-5. Once you reply **"approve"**, the agent runs `kova approve`, activating rules and installing Git hooks (`pre-commit` runs `kova check --staged`, `post-commit` runs `kova graph refresh --quiet`).
+1. Read `korva graph brief --json` and inspect top architectural hubs.
+2. Enrich key modules/classes via `korva graph enrich-batch`.
+3. Draft architectural import boundaries and governance policies into `.korva/.local/staging/`.
+4. Run `korva validate --staging` and present `korva review --summary` in chat.
+5. Once you reply **"approve"**, the agent runs `korva approve`, activating rules and installing Git hooks (`pre-commit` runs `korva check --staged`, `post-commit` runs `korva graph refresh --quiet`).
 
 ### Step 3: Teammate Setup After `git clone`
 
-Teammates do **not** run `kova init`. They run:
+Teammates do **not** run `korva init`. They run:
 
 ```bash
 # Rebuilds local graph.db, hydrates team memory/enrichments, and installs Git hooks
-kova setup
+korva setup
 
 # Optional: add a personal coding agent adapter locally without modifying Git
-kova setup --agent copilot --local
+korva setup --agent copilot --local
 ```
 
 ---
@@ -106,26 +106,26 @@ Instead of grepping randomly or feeding entire 800-line files into an LLM, use p
 
 ```bash
 # 1. High-level architectural overview (layers, stack, endpoints, top hubs)
-kova graph brief --max-tokens 2600 --json
+korva graph brief --max-tokens 2600 --json
 
 # 2. Layer-by-layer module map
-kova graph map --json
+korva graph map --json
 
 # 3. Full-text + symbol search across code, docstrings, and enrichments
-kova graph search "payment webhook" --json
+korva graph search "payment webhook" --json
 
 # 4. Inspect a symbol's callers, callees, complexity, and metadata
 #    (Pass comma-separated IDs or names to inspect multiple nodes in one call)
-kova graph inspect "OrderService,InvoiceModel" --depth 2 --json
+korva graph inspect "OrderService,InvoiceModel" --depth 2 --json
 
 # 5. Slice exact source lines + referenced type definitions (saves ~85% tokens)
-kova graph slice "OrderService.create_order" --with-types --json
+korva graph slice "OrderService.create_order" --with-types --json
 
 # 6. Compute upstream blast radius before refactoring a shared model or helper
-kova graph impact "OrderModel" --depth 3 --json
+korva graph impact "OrderModel" --depth 3 --json
 
 # 7. Assemble a strictly token-budgeted context pack for a task
-kova context "fix retry backoff in webhook dispatcher" --max-tokens 1500 --json
+korva context "fix retry backoff in webhook dispatcher" --max-tokens 1500 --json
 ```
 
 ---
@@ -135,11 +135,11 @@ kova context "fix retry backoff in webhook dispatcher" --max-tokens 1500 --json
 Generate and open a standalone visual map of your architecture at any time:
 
 ```bash
-# Refresh AST & docs, rebuild .kova/.local/graph.html, and open in browser
-kova visualize graph --refresh
+# Refresh AST & docs, rebuild .korva/.local/graph.html, and open in browser
+korva visualize graph --refresh
 
 # Export to a custom path without launching a browser (e.g., to share in an RFC or PR)
-kova visualize graph --out ./architecture-snapshot.html --no-browser
+korva visualize graph --out ./architecture-snapshot.html --no-browser
 ```
 
 ### How to Read & Navigate the Studio
@@ -167,22 +167,22 @@ kova visualize graph --out ./architecture-snapshot.html --no-browser
 
 ### Adding an Executable Policy-as-Python Rule
 
-Policies are plain Python scripts stored under `.kova/policies/` with companion pass/fail unit tests.
+Policies are plain Python scripts stored under `.korva/policies/` with companion pass/fail unit tests.
 
 ```bash
 # Scaffold a new policy script + test suite
-kova policy add no_print_in_src \
+korva policy add no_print_in_src \
   --description "Disallow bare print() calls inside src/ (use structured logger)" \
   --severity error
 
 # Run policy unit tests to verify your rule catches bad code and allows clean code
-kova policy test no_print_in_src
+korva policy test no_print_in_src
 
 # List all active policies (including locked --org company policies)
-kova policy list
+korva policy list
 ```
 
-Example policy check script (`.kova/policies/check_no_print_in_src.py`):
+Example policy check script (`.korva/policies/check_no_print_in_src.py`):
 
 ```python
 """
@@ -225,11 +225,11 @@ def check(repo_root: Path, changed_files: list[str]) -> list[dict[str, object]]:
 ### Running Checks Locally and in GitHub Actions (SARIF)
 
 ```bash
-# Local pre-commit check (automatically wired into .git/hooks/pre-commit on `kova approve`)
-kova check --staged
+# Local pre-commit check (automatically wired into .git/hooks/pre-commit on `korva approve`)
+korva check --staged
 
 # Full repository compliance audit in CI with SARIF output
-kova check --ci --format sarif > kova-results.sarif
+korva check --ci --format sarif > korva-results.sarif
 ```
 
 Example GitHub Actions workflow (`.github/workflows/governance.yml`):
@@ -240,7 +240,7 @@ name: Architecture & Policy Governance
 on: [pull_request, push]
 
 jobs:
-  kova-check:
+  korva-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -250,19 +250,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install KOVA
-        run: pip install kova
+      - name: Install KORVA
+        run: pip install korva
 
       - name: Refresh Graph & Run Compliance Checks (SARIF)
         run: |
-          kova graph refresh
-          kova check --ci --format sarif > kova-results.sarif
+          korva graph refresh
+          korva check --ci --format sarif > korva-results.sarif
 
       - name: Upload SARIF to GitHub Code Scanning
         if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: kova-results.sarif
+          sarif_file: korva-results.sarif
 ```
 
 ---
@@ -273,32 +273,32 @@ Capture *why* architectural decisions were made and *how* pitfalls were prevente
 
 ```bash
 # Record an architectural decision (ADR) linked to the affected module/symbol
-kova memory add decision \
+korva memory add decision \
   --title "Use SQLite WAL + FTS5 for local graph storage" \
   --rationale "Zero external database setup and sub-10ms symbol queries offline" \
   --rejected "Neo4j sidecar container,In-memory JSON dump" \
   --affects "mod:src/my_app/graph/store.py"
 
 # Record a recurring pitfall so coding agents never repeat it
-kova memory add pitfall \
+korva memory add pitfall \
   --title "Avoid blocking sync HTTP calls inside FastAPI async routes" \
   --root-cause "requests.get() stalled the asyncio event loop under load" \
   --prevention "Use httpx.AsyncClient with explicit timeouts" \
   --affects "mod:src/my_app/api/webhooks.py"
 
-# Promote a reusable engineering lesson to your personal ~/.kova/ vault
-kova promote <memory-id> --scope universal
+# Promote a reusable engineering lesson to your personal ~/.korva/ vault
+korva promote <memory-id> --scope universal
 ```
 
 Create and run tested project automation skills:
 
 ```bash
 # Register a new reusable skill script
-kova skill add db_migrate_check --description "Verify Alembic migrations have no head conflicts"
+korva skill add db_migrate_check --description "Verify Alembic migrations have no head conflicts"
 
 # Validate the skill's test suite and execute it
-kova skill test db_migrate_check
-kova skill run db_migrate_check
+korva skill test db_migrate_check
+korva skill run db_migrate_check
 ```
 
 ---
@@ -307,9 +307,9 @@ kova skill run db_migrate_check
 
 ```bash
 # Soft reset: clears local graph.db and rebuilds cleanly from AST + team memory
-kova graph reset --soft
-kova graph refresh --full
+korva graph reset --soft
+korva graph refresh --full
 
 # Check overall repository onboarding & graph health status
-kova status
+korva status
 ```

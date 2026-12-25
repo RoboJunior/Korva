@@ -1,4 +1,4 @@
-"""Tests for Policy-as-Python scripts (`kova policy`) and `kova graph enrich-batch`."""
+"""Tests for Policy-as-Python (`korva policy`) and `korva graph enrich-batch`."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
+from korva.cli.app import app
 
 runner = CliRunner()
 
@@ -98,7 +98,7 @@ def test_allows_safe(tmp_path: Path) -> None:
     init_data = json.loads(init_res.stdout)
     assert "check_no_eval.py" in init_data["org"]["locked_policy_script_hashes"]
 
-    # 3. Scaffold a project-level policy script in staging via `kova policy add`
+    # 3. Scaffold a project-level policy script in staging via `korva policy add`
     add_res = runner.invoke(
         app,
         [
@@ -131,9 +131,9 @@ def test_allows_safe(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    # 4. Tampering with locked org script MUST fail `kova validate --staging`!
+    # 4. Tampering with locked org script MUST fail `korva validate --staging`!
     staged_org_script = (
-        repo / ".kova" / ".local" / "staging" / "policies" / "check_no_eval.py"
+        repo / ".korva" / ".local" / "staging" / "policies" / "check_no_eval.py"
     )
     orig_org_code = staged_org_script.read_text(encoding="utf-8")
     staged_org_script.write_text(orig_org_code + "\n# tampered\n", encoding="utf-8")
@@ -163,7 +163,7 @@ def test_allows_safe(tmp_path: Path) -> None:
     assert "forbid-eval" in agents_md
     assert "forbid-print" in agents_md
 
-    # 5. Run `kova check --json` -> executes BOTH Python policy scripts cleanly!
+    # 5. Run `korva check --json` -> executes BOTH Python policy scripts cleanly!
     chk = runner.invoke(app, ["check", "--repo", repo_arg, "--json"])
     assert chk.exit_code == 1
     report = json.loads(chk.stdout)
@@ -171,7 +171,7 @@ def test_allows_safe(tmp_path: Path) -> None:
     assert "forbid-eval" in triggered
     assert "forbid-print" in triggered
 
-    # 6. `kova policy list` & `kova policy test`
+    # 6. `korva policy list` & `korva policy test`
     plist = runner.invoke(app, ["policy", "list", "--repo", repo_arg, "--json"])
     assert plist.exit_code == 0
     assert json.loads(plist.stdout)["count"] == 2
@@ -279,7 +279,7 @@ def test_one_shot_graph_enrich_batch(tmp_path: Path) -> None:
 
 def test_policy_script_stdlib_fallback_runner(tmp_path: Path, monkeypatch) -> None:
     """Verify `test_policy_script` still passes/fails cleanly without pytest."""
-    from kova.governance import policy_scripts
+    from korva.governance import policy_scripts
 
     policies_dir = tmp_path / "policies"
     policy_scripts.scaffold_policy_script(

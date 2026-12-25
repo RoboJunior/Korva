@@ -1,4 +1,4 @@
-"""Tests for Milestone 3: session learning, memory lifecycle, `kova check`, & skills."""
+"""Tests for Milestone 3: session learning, memory lifecycle, `korva check`, skills."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
+from korva.cli.app import app
 
 runner = CliRunner()
 
@@ -219,7 +219,7 @@ def test_deterministic_compliance_check_ast_rules_secrets_drift_and_sarif(
     )
 
     # Add strict AST architecture rule forbidding domain -> infra imports
-    staged_arch = tmp_path / ".kova" / ".local" / "staging" / "architecture.yaml"
+    staged_arch = tmp_path / ".korva" / ".local" / "staging" / "architecture.yaml"
     staged_arch.write_text(
         """rules:
   - id: domain-no-infra
@@ -244,7 +244,7 @@ def test_deterministic_compliance_check_ast_rules_secrets_drift_and_sarif(
         encoding="utf-8",
     )
 
-    # Run `kova check --json` -> catches AST violation, secret leak, AND adapter drift!
+    # Run `korva check --json` -> catches AST violation, secret leak, AND adapter drift!
     chk = runner.invoke(app, ["check", "--repo", repo_arg, "--json"])
     assert chk.exit_code == 1
     report = json.loads(chk.stdout)
@@ -288,7 +288,7 @@ def test_sandboxed_code_based_skill_lifecycle(tmp_path: Path, monkeypatch) -> No
     assert json.loads(test_res.stdout)["status"] == "passed"
 
     # Replace entrypoint to prove parent secret env vars are NOT leaked to skill!
-    entry = tmp_path / ".kova" / "skills" / "check_env_sandbox" / "run.py"
+    entry = tmp_path / ".korva" / "skills" / "check_env_sandbox" / "run.py"
     entry.write_text(
         'import os\nprint(os.environ.get("SUPER_SECRET_TOKEN", "STRIPPED"))\n',
         encoding="utf-8",

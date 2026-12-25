@@ -18,8 +18,8 @@ venv/
 .coverage
 htmlcov/
 
-# KOVA local artifacts (never ship inside this package repo)
-.kova/
+# KORVA local artifacts (never ship inside this package repo)
+.korva/
 
 # OS & editor files
 .DS_Store

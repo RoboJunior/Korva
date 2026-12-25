@@ -8,8 +8,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from kova.cli.app import app
-from kova.visualizer.builder import (
+from korva.cli.app import app
+from korva.visualizer.builder import (
     PAYLOAD_PLACEHOLDER,
     generate_static_visualizer,
 )
@@ -50,7 +50,7 @@ def step_b(x: int) -> int:
     html = out_file.read_text(encoding="utf-8")
 
     # Verify enterprise branding, C4 switcher, minimap, ELK DAG, command palette & SVG
-    assert "KOVA" in html
+    assert "KORVA" in html
     assert 'class="brand-logo"' in html
     assert 'id="minimapCanvas"' in html
     assert 'data-c4="L1"' in html
@@ -62,7 +62,7 @@ def step_b(x: int) -> int:
     assert PAYLOAD_PLACEHOLDER not in html
 
     # Extract embedded JSON payload and verify L1 bundles, health score, cycles & slices
-    match = re.search(r"window\.__KOVA_GRAPH__\s*=\s*(\{.*\});", html)
+    match = re.search(r"window\.__KORVA_GRAPH__\s*=\s*(\{.*\});", html)
     assert match is not None
     payload = json.loads(match.group(1).replace("<\\/", "</"))
     assert payload["repo_name"] == tmp_path.name
@@ -101,5 +101,5 @@ def test_visualize_cli_static_command(tmp_path: Path) -> None:
     )
     assert res.exit_code == 0
     assert custom_out.exists()
-    assert "KOVA Engineering Intelligence Graph" in res.stdout
+    assert "KORVA Engineering Intelligence Graph" in res.stdout
     assert "Zero background server" not in res.stdout

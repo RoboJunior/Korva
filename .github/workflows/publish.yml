@@ -1,4 +1,4 @@
-name: Publish KOVA to PyPI
+name: Publish KORVA to PyPI
 
 on:
   release:
@@ -38,7 +38,7 @@ jobs:
       - name: Upload distribution artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: kova-dist
+          name: korva-dist
           path: dist/
 
   publish-pypi:
@@ -47,14 +47,14 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/kova
+      url: https://pypi.org/p/korva
     permissions:
       id-token: write
     steps:
       - name: Download distribution artifacts
         uses: actions/download-artifact@v4
         with:
-          name: kova-dist
+          name: korva-dist
           path: dist/
 
       - name: Publish distributions to PyPI

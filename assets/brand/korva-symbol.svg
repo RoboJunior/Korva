@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="KORVA brand symbol">
+  <title>KORVA</title>
+  <!-- 3-plane modular geometric K on 64x64 Swiss grid (strict 0/45/90 deg axes, 4u negative-space channels) -->
+  <path d="M8 8H21V56H8V8Z" fill="currentColor"/>
+  <path d="M25 21L38 8H56L25 39V21Z" fill="currentColor"/>
+  <path d="M26 44L35 35L56 56H38L26 44Z" fill="currentColor"/>
+</svg>

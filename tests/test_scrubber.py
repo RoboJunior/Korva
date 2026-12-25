@@ -1,6 +1,6 @@
 """Tests for deterministic secret and credential scrubbing."""
 
-from kova.core.scrubber import scrub_text
+from korva.core.scrubber import scrub_text
 
 
 def test_scrubs_known_secret_formats() -> None:
